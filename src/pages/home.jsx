@@ -129,7 +129,7 @@ export default function Home(){
 
                     <RoadmapCard roadMapData={roadMapObject} />
                 </aside>
-                {/* Mobile AppBar - Fixed at top on mobile */}
+                {/* Mobile AppBar */}
                 <aside className="md:hidden fixed top-0 left-0 right-0 z-30">
                     <div className="w-full p-4 flex justify-between bg-linear-to-r from-[#7AD8FB] via-[#A337F6] to-[#FBB57A]">
                         <div>
@@ -153,7 +153,6 @@ export default function Home(){
                 {/* Mobile Drawer */}
                 {isDrawerOpen && (
                     <>
-                        {/* Backdrop */}
                         <div
                             className="fixed inset-0 bg-black/50 z-40 md:hidden"
                             onClick={() => setIsDrawerOpen(false)}
@@ -163,14 +162,12 @@ export default function Home(){
                         <div className={`fixed top-0 right-0 h-full w-[271px] bg-[#F7F8FD] z-50 md:hidden transform transition-transform duration-300 ease-in-out ${
                             isDrawerOpen ? 'translate-x-0' : 'translate-x-full'
                         }`}>
-                            {/* Drawer Header */}
                             <div className="p-6 flex justify-end">
                                 <button
                                     onClick={() => setIsDrawerOpen(false)}
                                     className="cursor-pointer"
                                     aria-label="Close menu"
                                 >
-                                    {/* Close Icon */}
                                     <svg width="18" height="17" viewBox="0 0 18 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M15.01 2.09L2 15.1" stroke="#647196" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                                         <path d="M2 2.09L15.01 15.1" stroke="#647196" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
@@ -178,7 +175,6 @@ export default function Home(){
                                 </button>
                             </div>
 
-                            {/* Drawer Content */}
                             <div className="px-6 pb-6 space-y-6">
                                 <FilterCard
                                     filters={filters}
@@ -194,7 +190,6 @@ export default function Home(){
 
                 {/* Content */}
                 <main className="flex-1 min-h-[500px] md:min-h-0">
-                    {/* Top Bar - Fixed below app bar on mobile, sticky on tablet/desktop */}
                     <div className="bg-[#373F68] h-[72px] md:rounded-lg px-6 flex items-center justify-between md:mb-6 fixed md:sticky top-[72px] md:top-0 left-0 right-0 z-20">
                         <div className="hidden md:flex items-center gap-4">
                             <div className="flex items-center justify-center">
@@ -247,8 +242,6 @@ export default function Home(){
                         
                     </div>
 
-                    {/* Feedback List with Suspense and Error Boundary */}
-                    {/* Add padding-top on mobile to account for fixed headers (72px app bar + 72px top bar = 144px) */}
                     <div className="pt-[144px] md:pt-0">
                         <ErrorBoundary
                             FallbackComponent={ErrorFallback}

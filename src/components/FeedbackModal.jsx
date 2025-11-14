@@ -11,7 +11,6 @@ export default function FeedbackModal({ isOpen, onClose }) {
     const formRef = useRef(null);
     const navigate = useNavigate();
 
-    // Close dropdown when clicking outside
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (categoryDropdownRef.current && !categoryDropdownRef.current.contains(event.target)) {
@@ -40,7 +39,6 @@ export default function FeedbackModal({ isOpen, onClose }) {
         };
     }, [isOpen]);
 
-    // Server action for form submission
     const submitFeedbackAction = async (prevState, formData) => {
         try {
             const data = {
@@ -67,7 +65,6 @@ export default function FeedbackModal({ isOpen, onClose }) {
         }
     };
 
-    // useActionState hook
     const [state, formAction, isPending] = useActionState(submitFeedbackAction, {
         success: null,
         message: null,
@@ -75,16 +72,13 @@ export default function FeedbackModal({ isOpen, onClose }) {
         error: null
     });
 
-    // Handle successful submission
     useEffect(() => {
         if (state.success) {
-            // Reset form
             if (formRef.current) {
                 formRef.current.reset();
             }
             setCategory("Feature");
 
-            // Close modal after 1.5 seconds
             const timer = setTimeout(() => {
                 onClose();
             }, 1500);

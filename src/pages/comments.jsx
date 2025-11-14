@@ -40,7 +40,6 @@ function FeedbackDetail({ feedbackPromise, feedbackId }) {
     return (
         <div className="min-h-screen bg-[#F2F4FF] p-4 lg:p-10">
             <div className="max-w-3xl mx-auto">
-                {/* Header */}
                 <div className="flex justify-between items-center mb-6">
                     <button
                         onClick={() => navigate(-1)}
@@ -57,7 +56,6 @@ function FeedbackDetail({ feedbackPromise, feedbackId }) {
                 {/* Feedback Card */}
                 <div className="bg-white rounded-lg p-6 mb-6">
                     <div className="flex gap-4">
-                        {/* Upvote Button */}
                         <div>
                             <div className="flex flex-col items-center gap-2 bg-[#F2F4FF] px-4 py-2 rounded-lg cursor-pointer hover:bg-[#CFD7FF] transition-colors">
                                 <svg width="10" height="7" viewBox="0 0 10 7" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -80,7 +78,6 @@ function FeedbackDetail({ feedbackPromise, feedbackId }) {
                             </span>
                         </div>
 
-                        {/* Comments Count */}
                         <div className="flex items-center gap-2">
                             <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M2.62074 16H1.34534L2.24718 15.0895C2.73344 14.5986 3.0371 13.9601 3.11873 13.2674C1.03637 11.8878 0 9.88917 0 7.79388C0 3.92832 3.51913 0 9.0305 0C14.8692 0 18 3.61479 18 7.45522C18 11.321 14.8361 14.9333 9.0305 14.9333C8.0135 14.9333 6.95226 14.7963 6.00478 14.5448C5.10787 15.4735 3.89262 16 2.62074 16Z" fill="#CDD2EE"/>
@@ -90,14 +87,12 @@ function FeedbackDetail({ feedbackPromise, feedbackId }) {
                     </div>
                 </div>
 
-                {/* Comments Section */}
                 {totalComments > 0 && (
                     <div className="bg-white rounded-lg p-6">
                         <h3 className="text-[#3A4374] text-[18px] font-bold mb-6">{totalComments} Comments</h3>
                         <div className="space-y-6">
                             {feedbackRequest.replies.map((comment, index) => (
                                 <div key={index} className={index !== feedbackRequest.replies.length - 1 ? "pb-6 border-b border-[#F2F4FF]" : ""}>
-                                    {/* Comment Header */}
                                     
                                     <div className="flex items-start gap-4 mb-4">
                                         <img
@@ -114,7 +109,6 @@ function FeedbackDetail({ feedbackPromise, feedbackId }) {
                                         </button>
                                     </div>
 
-                                    {/* Comment Content */}
                                     <p className="text-[#647196] text-[15px] ml-14">{comment.content}</p>
 
                                     <div className="ml-14 mt-6 flex gap-4">
@@ -130,7 +124,6 @@ function FeedbackDetail({ feedbackPromise, feedbackId }) {
                                         
                                     </div>
 
-                                    {/* Replies */}
                                     {comment.replies && comment.replies.length > 0 && (
                                         <div className="ml-14 mt-6 space-y-6">
                                             {comment.replies.map((reply, replyIndex) => (
